@@ -323,7 +323,7 @@ export default function EarthScene({
       <Stars radius={70} depth={35} count={1100} factor={2} saturation={0} fade speed={0.2} />
       <Globe interactive={interactive} onSelect={onSelect} selectedArea={selectedArea} scrollProgress={scrollProgress} />
       {interactive ? (
-        <OrbitControls enablePan={false} enableZoom minDistance={5.2} maxDistance={8.2} autoRotate autoRotateSpeed={0.22} />
+        <OrbitControls enablePan={false} enableZoom={false} autoRotate autoRotateSpeed={0.22} />
       ) : (
         <CameraRig scrollProgress={scrollProgress} />
       )}
