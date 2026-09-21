@@ -206,7 +206,7 @@ export function ArazWebsite() {
               <div><span>Analysis scope</span><b>{observation.analysis}</b></div>
               <small>Reference marker · not live telemetry</small>
             </div>
-            <p className="earth-hint"><Orbit /> Drag to rotate · Scroll to zoom</p>
+            <p className="earth-hint"><Orbit /> Drag to rotate</p>
           </div>
         </section>
 
