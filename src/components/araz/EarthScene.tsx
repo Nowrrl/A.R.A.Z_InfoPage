@@ -3,11 +3,11 @@ import { Billboard, Line, OrbitControls, Stars } from "@react-three/drei";
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 
-import cloudsAsset from "@/assets/earth/earth-clouds-alpha.webp.asset.json";
-import dayAsset from "@/assets/earth/earth-day.webp.asset.json";
-import nightAsset from "@/assets/earth/earth-night.webp.asset.json";
-import normalAsset from "@/assets/earth/earth-normal.webp.asset.json";
-import specularAsset from "@/assets/earth/earth-specular.webp.asset.json";
+import cloudsTexture from "@/assets/earth/earth-clouds-alpha.webp";
+import dayTexture from "@/assets/earth/earth-day.webp";
+import nightTexture from "@/assets/earth/earth-night.webp";
+import normalTexture from "@/assets/earth/earth-normal.webp";
+import specularTexture from "@/assets/earth/earth-specular.webp";
 
 type Marker = {
   label: string;
@@ -197,11 +197,11 @@ function Globe({ interactive, onSelect, selectedArea, scrollProgress }: { intera
   const textures = useMemo(() => {
     const loader = new THREE.TextureLoader();
     return {
-      day: loader.load(dayAsset.url),
-      night: loader.load(nightAsset.url),
-      clouds: loader.load(cloudsAsset.url),
-      normal: loader.load(normalAsset.url),
-      specular: loader.load(specularAsset.url),
+      day: loader.load(dayTexture),
+      night: loader.load(nightTexture),
+      clouds: loader.load(cloudsTexture),
+      normal: loader.load(normalTexture),
+      specular: loader.load(specularTexture),
     };
   }, []);
   const uniforms = useMemo(() => ({
