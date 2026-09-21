@@ -25,10 +25,10 @@ const areas: Record<string, { coordinates: string; source: string; analysis: str
 };
 
 const techStages = [
-  { id: "imagery", title: "Acquire", copy: "Sentinel-2 imagery", detail: "Least-cloudy scene selection", icon: Satellite },
-  { id: "enhance", title: "Enhance", copy: "sen2sr / SRGAN", detail: "10 m → ≈2.5 m", icon: Database },
-  { id: "detect", title: "Detect", copy: "ChangeDINO on GPU", detail: "Building-level change", icon: ScanLine },
-  { id: "deliver", title: "Deliver", copy: "PostGIS + OpenLayers", detail: "Mapped polygons & statistics", icon: Waves },
+  { id: "imagery", title: "Acquire", copy: "Satellite Imagery", detail: "Least-cloudy scene selection", icon: Satellite },
+  { id: "enhance", title: "Enhance", copy: "Better Visual", detail: "10 m → ≈2.5 m", icon: Database },
+  { id: "detect", title: "Detect", copy: "GPU Powered Model", detail: "Building-level change", icon: ScanLine },
+  { id: "deliver", title: "Deliver", copy: "Final Result", detail: "Mapped polygons & statistics", icon: Waves },
 ];
 
 function EarthStage({ interactive = false, onSelect, selectedArea, scrollProgress }: { interactive?: boolean; onSelect?: ((label: string) => void) | undefined; selectedArea?: string | undefined; scrollProgress?: MutableRefObject<number> | undefined }) {
@@ -239,7 +239,7 @@ export function ArazWebsite() {
                 </div>
               ))}
             </div>
-            <div className="tech-specs" data-reveal><span>OpenLayers</span><span>Spring Boot</span><span>PostGIS</span><span>GeoServer</span><span>ChangeDINO</span></div>
+            <div className="tech-specs" data-reveal><span>OpenLayers</span><span>Spring Boot</span><span>PostGIS</span><span>GeoServer</span><span>Deliver</span></div>
           </div>
         </section>
 
