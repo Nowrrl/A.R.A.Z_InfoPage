@@ -116,13 +116,13 @@ export function ArazWebsite() {
           opacity: 1,
           y: 0,
           ease: "none",
-          scrollTrigger: { trigger: chapter, start: "top 72%", end: "center 52%", scrub: true },
+          scrollTrigger: { trigger: chapter, start: "top 72%", end: "center 52%", scrub: 0.6 },
         });
-        gsap.to(copy, {
+        gsap.fromTo(copy, { opacity: 1, y: 0 }, {
           opacity: 0.12,
           y: -54,
           ease: "none",
-          scrollTrigger: { trigger: chapter, start: "center 35%", end: "bottom 18%", scrub: true },
+          scrollTrigger: { trigger: chapter, start: "center 35%", end: "bottom 18%", scrub: 0.6 },
         });
       });
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
