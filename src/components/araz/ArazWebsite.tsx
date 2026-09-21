@@ -140,7 +140,6 @@ export function ArazWebsite() {
       <header className="site-header">
         <a className="brand" href="#top" aria-label="A.R.A.Z. home"><span className="brand-mark" />A.R.A.Z.</a>
         <div className="header-status"><span className="status-dot" /> Advanced Remote Analitic Zone</div>
-        <a className="header-link" href="/dashboard">Dashboard <ArrowRight aria-hidden="true" /></a>
       </header>
 
       <main>
