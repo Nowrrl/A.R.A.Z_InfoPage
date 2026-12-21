@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "A.R.A.Z. — Satellite Building Change Detection" },
-      { name: "description", content: "Advanced Remote Analitic Zone uses Sentinel-2 imagery and AI to detect construction and demolition across Azerbaijan." },
+      { name: "description", content: "Advanced Remote Analytic Zone uses Sentinel-2 imagery and AI to detect construction and demolition across Azerbaijan." },
       { property: "og:title", content: "A.R.A.Z. — Satellite Building Change Detection" },
       { property: "og:description", content: "Satellite-based monitoring of new and demolished buildings across Azerbaijan." },
       { property: "og:type", content: "website" },

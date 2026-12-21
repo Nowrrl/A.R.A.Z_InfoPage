@@ -1,15 +1,27 @@
 import { ClientOnly } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, Crosshair, Database, Layers3, Maximize2, Orbit, ScanLine, Satellite, Waves } from "lucide-react";
+import { ArrowDown, Crosshair, Database, Instagram, Layers3, Linkedin, Mail, Maximize2, Orbit, Phone, ScanLine, Satellite, Waves } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState, type MutableRefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import afterImage from "@/assets/araz-buildings-after.jpg";
+import arazLogo from "@/assets/araz-logo.png";
 import beforeImage from "@/assets/araz-buildings-before.jpg";
 import orbitalSunset from "@/assets/araz-orbital-sunset.jpg";
 import { Button } from "@/components/ui/button";
 
 const EarthScene = lazy(() => import("./EarthScene"));
+
+const contacts = [
+  { label: "+994 70 506 62 49", href: "tel:+994705066249", icon: Phone },
+  { label: "arazgeoai@gmail.com", href: "mailto:arazgeoai@gmail.com", icon: Mail },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/a-r-a-z/", icon: Linkedin, external: true },
+  { label: "Instagram", href: "https://www.instagram.com/araz_geoai/", icon: Instagram, external: true },
+];
+
+function BrandLogo() {
+  return <img className="brand-logo" src={arazLogo} alt="A.R.A.Z." width={513} height={140} />;
+}
 
 const steps = [
   { number: "01", title: "Choose dates", copy: "Select before and after dates for the territory being monitored.", icon: Satellite },
@@ -26,7 +38,7 @@ const areas: Record<string, { coordinates: string; source: string; analysis: str
 
 const techStages = [
   { id: "imagery", title: "Acquire", copy: "Satellite Imagery", detail: "Least-cloudy scene selection", icon: Satellite },
-  { id: "enhance", title: "Enhance", copy: "Better Visual", detail: "10 m → ≈2.5 m", icon: Database },
+  { id: "enhance", title: "Enhance", copy: "Better Visual", detail: "10 m → ≈1 m", icon: Database },
   { id: "detect", title: "Detect", copy: "GPU Powered Model", detail: "Building-level change", icon: ScanLine },
   { id: "deliver", title: "Deliver", copy: "Final Result", detail: "Mapped polygons & statistics", icon: Waves },
 ];
@@ -138,8 +150,8 @@ export function ArazWebsite() {
   return (
     <div ref={rootRef} className="site-shell" id="top">
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="A.R.A.Z. home"><span className="brand-mark" />A.R.A.Z.</a>
-        <div className="header-status"><span className="status-dot" /> Advanced Remote Analitic Zone</div>
+        <a className="brand" href="#top" aria-label="A.R.A.Z. home"><BrandLogo /></a>
+        <div className="header-status"><span className="status-dot" /> Advanced Remote Analytic Zone</div>
       </header>
 
       <main>
@@ -154,7 +166,7 @@ export function ArazWebsite() {
 
           <section className="journey-chapter hero" aria-labelledby="hero-title">
             <div className="chapter-copy hero-copy">
-              <p className="eyebrow"><Orbit /> Advanced Remote Analitic Zone</p>
+              <p className="eyebrow"><Orbit /> Advanced Remote Analytic Zone</p>
               <h1 id="hero-title">Observe Earth.<br /><em>Detect Change.</em></h1>
               <p className="hero-description">A.R.A.Z. is an Earth-observation platform that uses satellite imagery and AI to reveal construction and demolition across Azerbaijan.</p>
               <Button variant="signal" size="lg" onClick={scrollToMission}>Explore mission <ArrowDown /></Button>
@@ -167,7 +179,7 @@ export function ArazWebsite() {
               <SectionLabel index="01">Our mission</SectionLabel>
               <h2>Every building leaves<br /><span>a signal from orbit.</span></h2>
               <p>Designed for government and municipal monitoring, A.R.A.Z. turns raw satellite data into a clear answer: what was built or removed here, and when?</p>
-              <div className="chapter-stat"><span>Super-resolved</span><strong>≈2.5 m</strong><small>from 10 m Sentinel-2 imagery</small></div>
+              <div className="chapter-stat"><span>Super-resolved</span><strong>≈1 m</strong><small>from 10 m Sentinel-2 imagery</small></div>
             </div>
           </section>
 
@@ -248,12 +260,18 @@ export function ArazWebsite() {
           <div className="cta-content" data-reveal>
             <SectionLabel index="07">Begin observing</SectionLabel>
             <h2>See what changed.<br /><span>Know where and when.</span></h2>
-            <Button variant="signal" size="lg" asChild><a href="https://www.linkedin.com/company/a-r-a-z/" target="_blank" rel="noopener noreferrer">Follow A.R.A.Z. on LinkedIn <ArrowRight /></a></Button>
+            <ul className="contact-links">
+              {contacts.map(({ label, href, icon: Icon, external }) => (
+                <li key={href}>
+                  <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}><Icon aria-hidden="true" />{label}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>
 
-      <footer><a className="brand" href="#top"><span className="brand-mark" />A.R.A.Z.</a><p>Advanced Remote Analitic Zone</p><span>© 2026 A.R.A.Z.</span></footer>
+      <footer><a className="brand" href="#top" aria-label="A.R.A.Z. home"><BrandLogo /></a><p>Advanced Remote Analytic Zone</p><span>© 2026 A.R.A.Z.</span></footer>
     </div>
   );
 }
