@@ -166,7 +166,6 @@ export function ArazWebsite() {
 
           <section className="journey-chapter hero" aria-labelledby="hero-title">
             <div className="chapter-copy hero-copy">
-              <p className="eyebrow"><Orbit /> Advanced Remote Analytic Zone</p>
               <h1 id="hero-title">Observe Earth.<br /><em>Detect Change.</em></h1>
               <p className="hero-description">A.R.A.Z. is an Earth-observation platform that uses satellite imagery and AI to reveal construction and demolition across Azerbaijan.</p>
               <Button variant="signal" size="lg" onClick={scrollToMission}>Explore mission <ArrowDown /></Button>
