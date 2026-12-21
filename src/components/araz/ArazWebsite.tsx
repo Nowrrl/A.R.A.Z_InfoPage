@@ -150,7 +150,7 @@ export function ArazWebsite() {
   return (
     <div ref={rootRef} className="site-shell" id="top">
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="A.R.A.Z. home"><BrandLogo /></a>
+        <div className="brand"><BrandLogo /></div>
         <div className="header-status"><span className="status-dot" /> Advanced Remote Analytic Zone</div>
       </header>
 
@@ -270,7 +270,7 @@ export function ArazWebsite() {
         </section>
       </main>
 
-      <footer><a className="brand" href="#top" aria-label="A.R.A.Z. home"><BrandLogo /></a><p>Advanced Remote Analytic Zone</p><span>© 2026 A.R.A.Z.</span></footer>
+      <footer><div className="brand"><BrandLogo /></div><p>Advanced Remote Analytic Zone</p><span>© 2026 A.R.A.Z.</span></footer>
     </div>
   );
 }

@@ -186,11 +186,11 @@ footer .brand-logo { height: 1.6rem; }
 .chapter-steps strong { font-size: .68rem; font-weight: 500; text-transform: uppercase; }
 .target-lock { display: flex; align-items: center; gap: .8rem; width: max-content; max-width: 100%; margin-top: 2.5rem; padding: .8rem 1rem; border: 1px solid var(--primary); color: var(--primary); font: .58rem var(--font-mono); letter-spacing: .08em; }
 .target-lock svg { width: 1rem; }.target-lock b { margin-left: .8rem; color: var(--foreground); font-weight: 500; }
-.hero { background: transparent; }
-.hero-copy { position: relative; z-index: 3; width: min(48rem, 68vw); margin-left: clamp(1.25rem,8vw,8rem); padding-top: 3rem; }
+.hero { padding-top: 5.5rem; background: transparent; }
+.hero-copy { position: relative; z-index: 3; width: min(48rem, 68vw); margin-left: clamp(1.25rem,8vw,8rem); padding: 2rem 0 4.5rem; }
 .eyebrow { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.6rem; color: var(--primary); font: 400 .64rem var(--font-mono); letter-spacing: .15em; text-transform: uppercase; }
 .eyebrow svg { width: .9rem; }
-.hero h1 { margin: 0; font-size: clamp(3.8rem,8.4vw,9rem); font-weight: 300; line-height: .89; letter-spacing: 0; }
+.hero h1 { margin: 0; font-size: clamp(3.8rem,min(8.4vw,12.5svh),9rem); font-weight: 300; line-height: .89; letter-spacing: 0; }
 .hero h1 em { color: var(--primary); font-style: normal; }
 .hero-description { max-width: 34rem; margin: 2rem 0 2.4rem; color: var(--muted-foreground); font-size: clamp(.95rem,1.25vw,1.12rem); line-height: 1.8; }
 .hero-scroll { position: absolute; z-index: 4; left: clamp(1.25rem,4vw,4rem); bottom: 2rem; display: flex; align-items: center; gap: .8rem; color: var(--muted-foreground); font: 400 .56rem var(--font-mono); letter-spacing: .16em; text-transform: uppercase; }
